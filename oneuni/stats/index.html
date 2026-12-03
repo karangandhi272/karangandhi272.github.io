@@ -3,93 +3,99 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>OneUni in numbers</title>
+    <title>OneUni usage</title>
     <meta name="description" content="Anonymous usage totals from the OneUni app." />
-    <meta name="theme-color" content="#0B0E1A" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/oneuni/icon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --bg: #0B0E1A;
-        --surface: #12162A;           /* chart cards */
-        --line: rgba(255, 255, 255, 0.08);
-        --grid: rgba(255, 255, 255, 0.07);
-        --series: #4F8CFF;            /* the one data colour (validated on --surface) */
-        --wash: rgba(79, 140, 255, 0.10);
-        --text: #F4F5FB;
-        --text-2: #B7BCD6;
-        --text-3: #8188A8;
-        --radius: 18px;
+        color-scheme: light dark;
+        --bg: #FBFAF7;
+        --text: #1B1B1A;
+        --text-2: #4A4A47;
+        --text-3: #7A7A75;
+        --line: #E3E1DA;
+        --grid: #ECEAE4;
+        --series: #2F5BD3;            /* the one data colour, checked against --bg */
+        --tip-bg: #1B1B1A;
+        --tip-text: #FBFAF7;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141414;
+          --text: #EDEDEA;
+          --text-2: #B9B9B4;
+          --text-3: #8A8A85;
+          --line: #2A2A28;
+          --grid: #222220;
+          --series: #6E96F5;
+          --tip-bg: #EDEDEA;
+          --tip-text: #141414;
+        }
       }
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-      body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
-      a { color: inherit; }
-      main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
-      header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
-      header img { width: 34px; height: 34px; }
-      header a { text-decoration: none; font-weight: 700; color: var(--text-2); }
-      h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 800; letter-spacing: -0.02em; margin: 18px 0 8px; }
-      .lede { color: var(--text-2); max-width: 640px; line-height: 1.55; }
-      .lede a { color: var(--text); font-weight: 600; }
+      body { background: var(--bg); color: var(--text); font: 15px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+      a { color: inherit; text-underline-offset: 2px; }
+      main { max-width: 960px; margin: 0 auto; padding: 28px 20px 64px; }
+      header { display: flex; align-items: center; justify-content: space-between; font-size: 14px; color: var(--text-2); }
+      header .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; color: var(--text); }
+      header img { width: 22px; height: 22px; border-radius: 5px; }
+      h1 { font-size: 28px; font-weight: 650; letter-spacing: -0.01em; margin: 40px 0 6px; }
+      .lede { color: var(--text-2); max-width: 600px; }
 
-      .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; margin: 28px 0; }
-      .tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
-      .tile .k { color: var(--text-3); font-size: 13px; font-weight: 600; }
-      .tile .v { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
-      .tile .s { color: var(--text-3); font-size: 12px; margin-top: 2px; }
+      .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); margin: 32px 0 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .tile { padding: 16px 16px 16px 0; }
+      .tile .k { color: var(--text-3); font-size: 13px; }
+      .tile .v { font-size: 26px; font-weight: 600; letter-spacing: -0.01em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+      .tile .s { color: var(--text-3); font-size: 12px; }
 
-      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 16px; }
-      @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
-      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 12px; position: relative; min-width: 0; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); column-gap: 48px; }
+      .card { padding: 28px 0 8px; border-bottom: 1px solid var(--line); position: relative; min-width: 0; }
       .card.wide { grid-column: 1 / -1; }
-      .card h2 { font-size: 16px; font-weight: 700; }
-      .card .sub { color: var(--text-3); font-size: 13px; margin: 2px 0 14px; }
+      .card h2 { font-size: 15px; font-weight: 600; }
+      .card .sub { color: var(--text-3); font-size: 13px; margin: 0 0 14px; }
       .chart { position: relative; }
-      .empty { color: var(--text-3); font-size: 14px; padding: 28px 0; text-align: center; }
+      .empty { color: var(--text-3); font-size: 14px; padding: 20px 0; }
 
       svg text { fill: var(--text-3); font-size: 11px; font-family: inherit; font-variant-numeric: tabular-nums; }
-      .tip { position: absolute; pointer-events: none; background: #1D2340; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; font-size: 12px; color: var(--text); white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.35); opacity: 0; transition: opacity .08s; z-index: 2; }
-      .tip b { font-weight: 700; }
-      .tip .m { color: var(--text-2); }
+      .tip { position: absolute; pointer-events: none; background: var(--tip-bg); color: var(--tip-text); border-radius: 4px; padding: 5px 8px; font-size: 12px; white-space: nowrap; opacity: 0; transition: opacity .08s; z-index: 2; }
+      .tip b { font-weight: 600; }
+      .tip .m { opacity: .8; }
 
       /* Ranked bars: label | bar | value */
-      .bars { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr) auto; column-gap: 10px; row-gap: 6px; align-items: center; }
+      .bars { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
       .bars .l { color: var(--text-2); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .bars .t { height: 30px; display: flex; align-items: center; cursor: default; }
-      .bars .b { height: 14px; background: var(--series); border-radius: 0 4px 4px 0; min-width: 2px; }
-      .bars .t:hover .b { filter: brightness(1.15); }
-      .bars .n { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+      .bars .t { height: 28px; display: flex; align-items: center; cursor: default; }
+      .bars .b { height: 10px; background: var(--series); border-radius: 0 2px 2px 0; min-width: 2px; }
+      .bars .t:hover .b { opacity: .8; }
+      .bars .n { font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; color: var(--text-2); }
 
-      details { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
-      summary { color: var(--text-3); font-size: 12px; font-weight: 600; cursor: pointer; list-style: none; }
+      details { margin-top: 8px; }
+      summary { color: var(--text-3); font-size: 12px; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 2px; display: inline-block; }
       summary::-webkit-details-marker { display: none; }
-      summary::before { content: '▸ '; }
-      details[open] summary::before { content: '▾ '; }
       table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
-      th, td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--line); }
-      th { color: var(--text-3); font-weight: 600; }
+      th, td { text-align: left; padding: 5px 4px 5px 0; border-bottom: 1px solid var(--line); }
+      th { color: var(--text-3); font-weight: 500; }
       td:not(:first-child), th:not(:first-child) { text-align: right; }
       .tablewrap { max-height: 260px; overflow: auto; }
 
-      footer { color: var(--text-3); font-size: 13px; margin-top: 36px; line-height: 1.6; }
+      footer { color: var(--text-3); font-size: 13px; margin-top: 28px; }
       footer a { color: var(--text-2); }
-      .err { color: #FF8A95; }
+      .err { color: #C0392B; }
     </style>
   </head>
   <body>
     <main>
       <header>
-        <img src="/oneuni/icon.svg" alt="" />
-        <a href="/oneuni/">OneUni</a>
+        <a class="brand" href="/oneuni/"><img src="/oneuni/icon.svg" alt="" />OneUni</a>
+        <a href="/oneuni/privacy.html#anonymous-usage-statistics">Privacy</a>
       </header>
-      <h1>OneUni in numbers</h1>
+      <h1>Usage</h1>
       <p class="lede">
-        Anonymous totals from the app, updated live: how many people use it, for how long, and which features they use.
-        No names, IDs, courses or anything personal: only totals.
-        <a href="/oneuni/privacy.html#anonymous-usage-statistics">How this works</a>
+        Anonymous counts from the OneUni app: how many people use it, for how long, and which parts.
+        There are no names, accounts or courses in here, only totals.
       </p>
 
       <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
@@ -98,6 +104,11 @@
         <article class="card wide" id="daily">
           <h2>Daily users</h2>
           <p class="sub">People who opened the app each day, last 90 days</p>
+          <div class="chart"></div>
+        </article>
+        <article class="card wide" id="installs">
+          <h2>Total installs</h2>
+          <p class="sub">Running total of new installs since launch</p>
           <div class="chart"></div>
         </article>
         <article class="card wide" id="length">
@@ -129,7 +140,7 @@
 
       <footer>
         <p id="status">Loading…</p>
-        <p>Counts come from the OneUni app’s anonymous usage statistics. <a href="/oneuni/privacy.html">Privacy policy</a></p>
+        
       </footer>
     </main>
 
@@ -180,7 +191,7 @@
 
       function table(el, cols, rows) {
         const d = document.createElement('details');
-        d.innerHTML = `<summary>Show as table</summary><div class="tablewrap"><table><thead><tr>${cols.map((c) => `<th>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${rows
+        d.innerHTML = `<summary>Show data</summary><div class="tablewrap"><table><thead><tr>${cols.map((c) => `<th>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${rows
           .map((r) => `<tr>${cols.map((c) => `<td>${esc(c[1](r))}</td>`).join('')}</tr>`)
           .join('')}</tbody></table></div>`;
         el.after(d);
@@ -192,7 +203,7 @@
         return [1, 2, 2.5, 5, 10].map((m) => m * p).find((m) => m >= v);
       }
 
-      /** One series over time: 2px line, 10% wash, crosshair + tooltip. */
+      /** One series over time: a 2px line, crosshair + tooltip. */
       function lineChart(el, rows, { y, label, tip }) {
         const draw = () => {
           const W = el.clientWidth, H = 220, L = 40, R = 12, T = 10, B = 26;
@@ -207,10 +218,9 @@
             ${ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--grid)" />
               <text x="${L - 8}" y="${ys(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join('')}
             ${xt.map((i) => `<text x="${xs(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === rows.length - 1 ? 'end' : 'middle'}">${dayLabel(rows[i].day)}</text>`).join('')}
-            ${rows.length > 1 ? `<path d="${path}L${pts.at(-1)[0]},${ys(0)}L${pts[0][0]},${ys(0)}Z" fill="var(--wash)" />` : ''}
             <path d="${path}" fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
-            <circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="4" fill="var(--series)" stroke="var(--surface)" stroke-width="2" />
-            <g class="hover" style="display:none"><line y1="${T}" y2="${H - B}" stroke="var(--text-3)" stroke-width="1" /><circle r="4.5" fill="var(--series)" stroke="var(--surface)" stroke-width="2" /></g>
+            <circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="3.5" fill="var(--series)" stroke="var(--bg)" stroke-width="2" />
+            <g class="hover" style="display:none"><line y1="${T}" y2="${H - B}" stroke="var(--text-3)" stroke-width="1" /><circle r="4" fill="var(--series)" stroke="var(--bg)" stroke-width="2" /></g>
             <rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent" />
           </svg><div class="tip"></div>`;
           const svg = el.querySelector('svg'), g = svg.querySelector('.hover'), tipEl = el.querySelector('.tip');
@@ -262,19 +272,20 @@
       const empty = (el, msg = 'No data yet.') => (el.innerHTML = `<p class="empty">${msg}</p>`);
 
       async function main() {
-        const [daily, length, screens, buttons, links, settings] = await Promise.all([
+        const [daily, length, screens, buttons, links, settings, installs] = await Promise.all([
           get('stats_daily', 'order=day.asc'),
           get('stats_session_length', 'order=day.asc'),
           get('stats_top_screens', 'order=views.desc&limit=12'),
           get('stats_top_buttons', 'order=presses.desc&limit=12'),
           get('stats_links_opened', 'order=opens.desc'),
           get('stats_settings_changes', 'order=changes.desc&limit=12'),
+          get('stats_installs', 'order=day.asc').catch(() => []),
         ]);
 
         // Headline numbers.
         const last = daily.at(-1), week = daily.slice(-7);
         const avg = week.length ? week.reduce((n, r) => n + r.users, 0) / week.length : null;
-        const installs = daily.reduce((n, r) => n + r.new_installs, 0);
+        const total = installs.at(-1)?.total;
         const spu = week.length ? week.reduce((n, r) => n + r.sessions, 0) / Math.max(1, week.reduce((n, r) => n + r.users, 0)) : null;
         const med = length.at(-1);
         document.getElementById('tiles').innerHTML = [
@@ -282,7 +293,7 @@
           ['Daily users', avg != null ? fmt(avg) : '—', 'average, last 7 days'],
           ['Opens per user', spu != null ? fmt(spu) : '—', 'per day, last 7 days'],
           ['Median session', med ? `${fmt(med.median_minutes)} min` : '—', med ? dayLabel(med.day, true) : 'not enough data yet'],
-          ['New installs', fmt(installs), 'last 90 days'],
+          ['Total installs', total != null ? fmt(total) : '—', 'since launch'],
         ].map(([k, v, s]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
 
         const el = (id) => document.querySelector(`#${id} .chart`);
@@ -294,6 +305,14 @@
           });
           table(el('daily'), [['Day', (r) => r.day], ['Users', (r) => fmt(r.users)], ['Sessions', (r) => fmt(r.sessions)], ['Opens per user', (r) => fmt(r.sessions_per_user ?? 0)], ['New installs', (r) => fmt(r.new_installs)]], daily.slice().reverse());
         } else empty(el('daily'), 'No data yet.');
+
+        if (installs.length) {
+          lineChart(el('installs'), installs, {
+            y: (r) => r.total, label: 'Total installs',
+            tip: (r) => `<b>${dayLabel(r.day, true)}</b><br><span class="m">${fmt(r.total)} installs in all · ${fmt(r.installs)} new that day</span>`,
+          });
+          table(el('installs'), [['Day', (r) => r.day], ['New installs', (r) => fmt(r.installs)], ['Total', (r) => fmt(r.total)]], installs.slice().reverse());
+        } else empty(el('installs'));
 
         if (length.length) {
           lineChart(el('length'), length, {
