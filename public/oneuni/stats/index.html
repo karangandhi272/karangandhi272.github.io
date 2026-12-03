@@ -88,7 +88,7 @@
       <h1>OneUni in numbers</h1>
       <p class="lede">
         Anonymous totals from the app, updated live: how many people use it, for how long, and which features they use.
-        No names, IDs, courses or anything personal. Groups of fewer than 10 people are left out.
+        No names, IDs, courses or anything personal: only totals.
         <a href="/oneuni/privacy.html#anonymous-usage-statistics">How this works</a>
       </p>
 
@@ -259,7 +259,7 @@
         });
       }
 
-      const empty = (el, msg = 'Not enough data yet. Groups smaller than 10 people aren’t shown.') => (el.innerHTML = `<p class="empty">${msg}</p>`);
+      const empty = (el, msg = 'No data yet.') => (el.innerHTML = `<p class="empty">${msg}</p>`);
 
       async function main() {
         const [daily, length, screens, buttons, links, settings] = await Promise.all([
