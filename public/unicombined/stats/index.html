@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>OneUni in numbers</title>
+    <meta name="description" content="Anonymous usage totals from the OneUni app." />
+    <meta name="theme-color" content="#0B0E1A" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/unicombined/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0B0E1A;
+        --surface: #12162A;           /* chart cards */
+        --line: rgba(255, 255, 255, 0.08);
+        --grid: rgba(255, 255, 255, 0.07);
+        --series: #4F8CFF;            /* the one data colour (validated on --surface) */
+        --wash: rgba(79, 140, 255, 0.10);
+        --text: #F4F5FB;
+        --text-2: #B7BCD6;
+        --text-3: #8188A8;
+        --radius: 18px;
+      }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+      a { color: inherit; }
+      main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+      header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+      header img { width: 34px; height: 34px; }
+      header a { text-decoration: none; font-weight: 700; color: var(--text-2); }
+      h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 800; letter-spacing: -0.02em; margin: 18px 0 8px; }
+      .lede { color: var(--text-2); max-width: 640px; line-height: 1.55; }
+      .lede a { color: var(--text); font-weight: 600; }
+
+      .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 12px; margin: 28px 0; }
+      .tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+      .tile .k { color: var(--text-3); font-size: 13px; font-weight: 600; }
+      .tile .v { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+      .tile .s { color: var(--text-3); font-size: 12px; margin-top: 2px; }
+
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 16px; }
+      @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 12px; position: relative; min-width: 0; }
+      .card.wide { grid-column: 1 / -1; }
+      .card h2 { font-size: 16px; font-weight: 700; }
+      .card .sub { color: var(--text-3); font-size: 13px; margin: 2px 0 14px; }
+      .chart { position: relative; }
+      .empty { color: var(--text-3); font-size: 14px; padding: 28px 0; text-align: center; }
+
+      svg text { fill: var(--text-3); font-size: 11px; font-family: inherit; font-variant-numeric: tabular-nums; }
+      .tip { position: absolute; pointer-events: none; background: #1D2340; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; font-size: 12px; color: var(--text); white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.35); opacity: 0; transition: opacity .08s; z-index: 2; }
+      .tip b { font-weight: 700; }
+      .tip .m { color: var(--text-2); }
+
+      /* Ranked bars: label | bar | value */
+      .bars { display: grid; grid-template-columns: minmax(0, 38%) minmax(0, 1fr) auto; column-gap: 10px; row-gap: 6px; align-items: center; }
+      .bars .l { color: var(--text-2); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .bars .t { height: 30px; display: flex; align-items: center; cursor: default; }
+      .bars .b { height: 14px; background: var(--series); border-radius: 0 4px 4px 0; min-width: 2px; }
+      .bars .t:hover .b { filter: brightness(1.15); }
+      .bars .n { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+
+      details { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
+      summary { color: var(--text-3); font-size: 12px; font-weight: 600; cursor: pointer; list-style: none; }
+      summary::-webkit-details-marker { display: none; }
+      summary::before { content: '▸ '; }
+      details[open] summary::before { content: '▾ '; }
+      table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; font-variant-numeric: tabular-nums; }
+      th, td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--line); }
+      th { color: var(--text-3); font-weight: 600; }
+      td:not(:first-child), th:not(:first-child) { text-align: right; }
+      .tablewrap { max-height: 260px; overflow: auto; }
+
+      footer { color: var(--text-3); font-size: 13px; margin-top: 36px; line-height: 1.6; }
+      footer a { color: var(--text-2); }
+      .err { color: #FF8A95; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/unicombined/icon.svg" alt="" />
+        <a href="/unicombined/">OneUni</a>
+      </header>
+      <h1>OneUni in numbers</h1>
+      <p class="lede">
+        Anonymous totals from the app, updated live: how many people use it, for how long, and which features they use.
+        No names, IDs, courses or anything personal. Groups of fewer than 10 people are left out.
+        <a href="/unicombined/privacy.html#anonymous-usage-statistics">How this works</a>
+      </p>
+
+      <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+
+      <section class="grid">
+        <article class="card wide" id="daily">
+          <h2>Daily users</h2>
+          <p class="sub">People who opened the app each day, last 90 days</p>
+          <div class="chart"></div>
+        </article>
+        <article class="card wide" id="length">
+          <h2>Time in the app</h2>
+          <p class="sub">Median session length per day, in minutes</p>
+          <div class="chart"></div>
+        </article>
+        <article class="card" id="screens">
+          <h2>Most used screens</h2>
+          <p class="sub">Times opened, last 30 days</p>
+          <div class="chart"></div>
+        </article>
+        <article class="card" id="buttons">
+          <h2>Most pressed buttons</h2>
+          <p class="sub">Presses, last 30 days</p>
+          <div class="chart"></div>
+        </article>
+        <article class="card" id="links">
+          <h2>Sites opened from the app</h2>
+          <p class="sub">Links opened, by kind of site, last 30 days</p>
+          <div class="chart"></div>
+        </article>
+        <article class="card" id="settings">
+          <h2>Settings changed</h2>
+          <p class="sub">Changes, last 30 days</p>
+          <div class="chart"></div>
+        </article>
+      </section>
+
+      <footer>
+        <p id="status">Loading…</p>
+        <p>Counts come from the OneUni app’s anonymous usage statistics, which anyone can turn off in More → Usage statistics. <a href="/unicombined/privacy.html">Privacy policy</a></p>
+      </footer>
+    </main>
+
+    <script>
+      const API = 'https://aanajpxdubnjhobznzpb.supabase.co/rest/v1/';
+      // Publishable key: it can only read these public totals (and add app events).
+      const KEY = 'sb_publishable_b_NAxJq7E1IdWV6nQ1cdAQ_UBtp5tbs';
+
+      const NAMES = {
+        screens: {
+          today: 'Today', schedule: 'Schedule', courses: 'Courses', chat: 'AI chat', id: 'Student ID', more: 'More',
+          'course/[key]': 'Course page', browser: 'In-app browser', transcript: 'Transcript', catalog: 'Course catalog',
+          registration: 'Add / drop', privacy: 'Privacy policy', terms: 'Terms of use', onboarding: 'Welcome',
+          'connect/[service]': 'Sign-in',
+        },
+        buttons: {
+          pull_refresh: 'Pull to refresh', term_switch: 'Switch term', week_prev: 'Previous week', week_next: 'Next week',
+          week_back: 'Back to this week', schedule_day: 'Pick a day', deadlines_show_past: 'Show past deadlines',
+          deadlines_upcoming: 'Show upcoming deadlines', ask_about_course: '“Ask about” a course', add_drop_submit: 'Submit add / drop',
+          catalog_search: 'Search the catalog', catalog_register: 'Register from the catalog', transcript_original: 'Original transcript',
+          id_card_number_saved: 'Save ID card number', demo_start: 'Try sample mode', demo_exit: 'Leave sample mode', reset_app: 'Reset app',
+          connected_mycourses: 'Connect myCourses', connected_ed: 'Connect Ed', connected_minerva: 'Connect Minerva',
+          disconnect_mycourses: 'Disconnect myCourses', disconnect_ed: 'Disconnect Ed', disconnect_minerva: 'Disconnect Minerva',
+        },
+        links: { mycourses: 'myCourses', ed: 'Ed Discussion', minerva: 'Minerva', mcgill: 'mcgill.ca', video: 'Lecture videos', other: 'Other sites', page: 'Saved pages', notification: 'Notifications' },
+        settings: {
+          lang_en: 'Language: English', lang_fr: 'Language: French', lang_auto: 'Language: automatic',
+          ai_on: 'AI chat on', ai_off: 'AI chat off', stats_on: 'Statistics on',
+        },
+      };
+      const NOTIFY = { mcAssignment: 'new assignments', mcGrade: 'new grades', announcement: 'announcements', transcript: 'transcript', edPost: 'Ed posts' };
+      function nice(kind, v) {
+        if (NAMES[kind][v]) return NAMES[kind][v];
+        const n = /^notify_(\w+)_(on|off)$/.exec(v);
+        if (n) return `Notifications for ${NOTIFY[n[1]] ?? n[1]}: ${n[2]}`;
+        return v.replace(/[_/]/g, ' ').replace(/\[|\]/g, '').replace(/^\w/, (c) => c.toUpperCase());
+      }
+
+      const fmt = (n) => Number(n).toLocaleString('en-CA', { maximumFractionDigits: 1 });
+      const dayLabel = (d, long) => new Date(d + 'T12:00:00').toLocaleDateString('en-CA', long ? { weekday: 'short', month: 'short', day: 'numeric' } : { month: 'short', day: 'numeric' });
+      const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+      async function get(view, query) {
+        const r = await fetch(`${API}${view}?select=*${query ? '&' + query : ''}`, { headers: { apikey: KEY } });
+        if (!r.ok) throw new Error(`${view}: ${r.status}`);
+        return r.json();
+      }
+
+      function table(el, cols, rows) {
+        const d = document.createElement('details');
+        d.innerHTML = `<summary>Show as table</summary><div class="tablewrap"><table><thead><tr>${cols.map((c) => `<th>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${rows
+          .map((r) => `<tr>${cols.map((c) => `<td>${esc(c[1](r))}</td>`).join('')}</tr>`)
+          .join('')}</tbody></table></div>`;
+        el.after(d);
+      }
+
+      function niceMax(v) {
+        if (v <= 0) return 1;
+        const p = 10 ** Math.floor(Math.log10(v));
+        return [1, 2, 2.5, 5, 10].map((m) => m * p).find((m) => m >= v);
+      }
+
+      /** One series over time: 2px line, 10% wash, crosshair + tooltip. */
+      function lineChart(el, rows, { y, label, tip }) {
+        const draw = () => {
+          const W = el.clientWidth, H = 220, L = 40, R = 12, T = 10, B = 26;
+          const max = niceMax(Math.max(...rows.map(y)));
+          const xs = (i) => L + (rows.length === 1 ? (W - L - R) / 2 : (i * (W - L - R)) / (rows.length - 1));
+          const ys = (v) => T + (1 - v / max) * (H - T - B);
+          const pts = rows.map((r, i) => [xs(i), ys(y(r))]);
+          const path = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('');
+          const ticks = [0, max / 2, max];
+          const xt = [...new Set([0, Math.floor((rows.length - 1) / 2), rows.length - 1])];
+          el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(label)}">
+            ${ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--grid)" />
+              <text x="${L - 8}" y="${ys(v) + 4}" text-anchor="end">${fmt(v)}</text>`).join('')}
+            ${xt.map((i) => `<text x="${xs(i)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === rows.length - 1 ? 'end' : 'middle'}">${dayLabel(rows[i].day)}</text>`).join('')}
+            ${rows.length > 1 ? `<path d="${path}L${pts.at(-1)[0]},${ys(0)}L${pts[0][0]},${ys(0)}Z" fill="var(--wash)" />` : ''}
+            <path d="${path}" fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+            <circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="4" fill="var(--series)" stroke="var(--surface)" stroke-width="2" />
+            <g class="hover" style="display:none"><line y1="${T}" y2="${H - B}" stroke="var(--text-3)" stroke-width="1" /><circle r="4.5" fill="var(--series)" stroke="var(--surface)" stroke-width="2" /></g>
+            <rect x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent" />
+          </svg><div class="tip"></div>`;
+          const svg = el.querySelector('svg'), g = svg.querySelector('.hover'), tipEl = el.querySelector('.tip');
+          const move = (e) => {
+            const x = e.clientX - svg.getBoundingClientRect().left;
+            let i = 0;
+            pts.forEach((p, j) => { if (Math.abs(p[0] - x) < Math.abs(pts[i][0] - x)) i = j; });
+            g.style.display = '';
+            g.querySelector('line').setAttribute('x1', pts[i][0]); g.querySelector('line').setAttribute('x2', pts[i][0]);
+            g.querySelector('circle').setAttribute('cx', pts[i][0]); g.querySelector('circle').setAttribute('cy', pts[i][1]);
+            tipEl.innerHTML = tip(rows[i]);
+            tipEl.style.opacity = 1;
+            const tw = tipEl.offsetWidth;
+            tipEl.style.left = `${Math.min(Math.max(0, pts[i][0] - tw / 2), W - tw)}px`;
+            tipEl.style.top = `${Math.max(0, pts[i][1] - 58)}px`;
+          };
+          svg.addEventListener('pointermove', move);
+          svg.addEventListener('pointerdown', move);
+          svg.addEventListener('pointerleave', () => { g.style.display = 'none'; tipEl.style.opacity = 0; });
+        };
+        draw();
+        new ResizeObserver(() => draw()).observe(el.parentElement);
+      }
+
+      /** Ranked horizontal bars, value at the tip, tooltip on hover. */
+      function barChart(el, rows, { kind, key, value, unit, extra }) {
+        const max = Math.max(...rows.map(value));
+        el.innerHTML = `<div class="bars">${rows
+          .map((r) => {
+            const name = nice(kind, r[key]);
+            return `<div class="l" title="${esc(name)}">${esc(name)}</div>
+              <div class="t" data-tip="<b>${esc(name)}</b><br><span class='m'>${fmt(value(r))} ${unit}${extra ? ' · ' + extra(r) : ''}</span>"><div class="b" style="width:${((value(r) / max) * 100).toFixed(1)}%"></div></div>
+              <div class="n">${fmt(value(r))}</div>`;
+          })
+          .join('')}</div><div class="tip"></div>`;
+        const tipEl = el.querySelector('.tip');
+        el.querySelectorAll('.t').forEach((t) => {
+          t.addEventListener('pointerenter', () => {
+            tipEl.innerHTML = t.dataset.tip;
+            tipEl.style.opacity = 1;
+            const b = t.querySelector('.b').getBoundingClientRect(), box = el.getBoundingClientRect();
+            tipEl.style.left = `${Math.min(b.right - box.left + 8, el.clientWidth - tipEl.offsetWidth)}px`;
+            tipEl.style.top = `${b.top - box.top - 34}px`;
+          });
+          t.addEventListener('pointerleave', () => (tipEl.style.opacity = 0));
+        });
+      }
+
+      const empty = (el, msg = 'Not enough data yet. Groups smaller than 10 people aren’t shown.') => (el.innerHTML = `<p class="empty">${msg}</p>`);
+
+      async function main() {
+        const [daily, length, screens, buttons, links, settings] = await Promise.all([
+          get('stats_daily', 'order=day.asc'),
+          get('stats_session_length', 'order=day.asc'),
+          get('stats_top_screens', 'order=views.desc&limit=12'),
+          get('stats_top_buttons', 'order=presses.desc&limit=12'),
+          get('stats_links_opened', 'order=opens.desc'),
+          get('stats_settings_changes', 'order=changes.desc&limit=12'),
+        ]);
+
+        // Headline numbers.
+        const last = daily.at(-1), week = daily.slice(-7);
+        const avg = week.length ? week.reduce((n, r) => n + r.users, 0) / week.length : null;
+        const installs = daily.reduce((n, r) => n + r.new_installs, 0);
+        const spu = week.length ? week.reduce((n, r) => n + r.sessions, 0) / Math.max(1, week.reduce((n, r) => n + r.users, 0)) : null;
+        const med = length.at(-1);
+        document.getElementById('tiles').innerHTML = [
+          ['Users today', last ? fmt(last.users) : '—', last ? dayLabel(last.day, true) : 'No data yet'],
+          ['Daily users', avg != null ? fmt(avg) : '—', 'average, last 7 days'],
+          ['Opens per user', spu != null ? fmt(spu) : '—', 'per day, last 7 days'],
+          ['Median session', med ? `${fmt(med.median_minutes)} min` : '—', med ? dayLabel(med.day, true) : 'not enough data yet'],
+          ['New installs', fmt(installs), 'last 90 days'],
+        ].map(([k, v, s]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+
+        const el = (id) => document.querySelector(`#${id} .chart`);
+
+        if (daily.length) {
+          lineChart(el('daily'), daily, {
+            y: (r) => r.users, label: 'Daily users',
+            tip: (r) => `<b>${dayLabel(r.day, true)}</b><br><span class="m">${fmt(r.users)} users · ${fmt(r.sessions)} sessions · ${fmt(r.new_installs)} new</span>`,
+          });
+          table(el('daily'), [['Day', (r) => r.day], ['Users', (r) => fmt(r.users)], ['Sessions', (r) => fmt(r.sessions)], ['Opens per user', (r) => fmt(r.sessions_per_user ?? 0)], ['New installs', (r) => fmt(r.new_installs)]], daily.slice().reverse());
+        } else empty(el('daily'), 'No data yet.');
+
+        if (length.length) {
+          lineChart(el('length'), length, {
+            y: (r) => Number(r.median_minutes), label: 'Median session length',
+            tip: (r) => `<b>${dayLabel(r.day, true)}</b><br><span class="m">median ${fmt(r.median_minutes)} min · average ${fmt(r.avg_minutes)} min · ${fmt(r.sessions)} sessions</span>`,
+          });
+          table(el('length'), [['Day', (r) => r.day], ['Median (min)', (r) => fmt(r.median_minutes)], ['Average (min)', (r) => fmt(r.avg_minutes)], ['Sessions', (r) => fmt(r.sessions)]], length.slice().reverse());
+        } else empty(el('length'));
+
+        const ranked = (id, rows, opts, cols) => {
+          if (!rows.length) return empty(el(id));
+          barChart(el(id), rows, opts);
+          table(el(id), cols, rows);
+        };
+        const users = (r) => `${fmt(r.user_days)} user-days`;
+        ranked('screens', screens, { kind: 'screens', key: 'screen', value: (r) => r.views, unit: 'views', extra: users },
+          [['Screen', (r) => nice('screens', r.screen)], ['Views', (r) => fmt(r.views)], ['User-days', (r) => fmt(r.user_days)]]);
+        ranked('buttons', buttons, { kind: 'buttons', key: 'button', value: (r) => r.presses, unit: 'presses', extra: users },
+          [['Button', (r) => nice('buttons', r.button)], ['Presses', (r) => fmt(r.presses)], ['User-days', (r) => fmt(r.user_days)]]);
+        ranked('links', links, { kind: 'links', key: 'kind', value: (r) => r.opens, unit: 'opens', extra: users },
+          [['Site', (r) => nice('links', r.kind)], ['Opens', (r) => fmt(r.opens)], ['User-days', (r) => fmt(r.user_days)]]);
+        ranked('settings', settings, { kind: 'settings', key: 'setting', value: (r) => r.changes, unit: 'changes', extra: users },
+          [['Setting', (r) => nice('settings', r.setting)], ['Changes', (r) => fmt(r.changes)], ['User-days', (r) => fmt(r.user_days)]]);
+
+        document.getElementById('status').textContent = `Updated ${new Date().toLocaleString('en-CA', { dateStyle: 'medium', timeStyle: 'short' }).replace(/\.$/, '')}. “User-days” counts each person once per day.`;
+      }
+
+      main().catch((e) => {
+        const s = document.getElementById('status');
+        s.textContent = `Couldn’t load the statistics (${e.message}). Try again later.`;
+        s.className = 'err';
+      });
+    </script>
+  </body>
