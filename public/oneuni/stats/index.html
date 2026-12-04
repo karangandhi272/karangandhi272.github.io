@@ -111,6 +111,11 @@
           <p class="sub">Running total of new installs since launch</p>
           <div class="chart"></div>
         </article>
+        <article class="card wide" id="activations">
+          <h2>Signed-in users</h2>
+          <p class="sub">Installs that connected a real McGill or Ed account at least once (sample mode doesn't count), running total</p>
+          <div class="chart"></div>
+        </article>
         <article class="card wide" id="length">
           <h2>Time in the app</h2>
           <p class="sub">Median session length per day, in minutes</p>
@@ -272,7 +277,7 @@
       const empty = (el, msg = 'No data yet.') => (el.innerHTML = `<p class="empty">${msg}</p>`);
 
       async function main() {
-        const [daily, length, screens, buttons, links, settings, installs] = await Promise.all([
+        const [daily, length, screens, buttons, links, settings, installs, activations] = await Promise.all([
           get('stats_daily', 'order=day.asc'),
           get('stats_session_length', 'order=day.asc'),
           get('stats_top_screens', 'order=views.desc&limit=12'),
@@ -280,12 +285,14 @@
           get('stats_links_opened', 'order=opens.desc'),
           get('stats_settings_changes', 'order=changes.desc&limit=12'),
           get('stats_installs', 'order=day.asc').catch(() => []),
+          get('stats_activations', 'order=day.asc').catch(() => []),
         ]);
 
         // Headline numbers.
         const last = daily.at(-1), week = daily.slice(-7);
         const avg = week.length ? week.reduce((n, r) => n + r.users, 0) / week.length : null;
         const total = installs.at(-1)?.total;
+        const signedIn = activations.at(-1)?.total;
         const spu = week.length ? week.reduce((n, r) => n + r.sessions, 0) / Math.max(1, week.reduce((n, r) => n + r.users, 0)) : null;
         const med = length.at(-1);
         document.getElementById('tiles').innerHTML = [
@@ -294,6 +301,7 @@
           ['Opens per user', spu != null ? fmt(spu) : '—', 'per day, last 7 days'],
           ['Median session', med ? `${fmt(med.median_minutes)} min` : '—', med ? dayLabel(med.day, true) : 'not enough data yet'],
           ['Total installs', total != null ? fmt(total) : '—', 'since launch'],
+          ['Signed-in users', signedIn != null ? fmt(signedIn) : '—', total && signedIn != null ? `${fmt(Math.round((100 * signedIn) / total))}% of installs` : 'connected a real account'],
         ].map(([k, v, s]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
 
         const el = (id) => document.querySelector(`#${id} .chart`);
@@ -313,6 +321,14 @@
           });
           table(el('installs'), [['Day', (r) => r.day], ['New installs', (r) => fmt(r.installs)], ['Total', (r) => fmt(r.total)]], installs.slice().reverse());
         } else empty(el('installs'));
+
+        if (activations.length) {
+          lineChart(el('activations'), activations, {
+            y: (r) => r.total, label: 'Signed-in users',
+            tip: (r) => `<b>${dayLabel(r.day, true)}</b><br><span class="m">${fmt(r.total)} signed-in users in all · ${fmt(r.activations)} new that day</span>`,
+          });
+          table(el('activations'), [['Day', (r) => r.day], ['New signed-in users', (r) => fmt(r.activations)], ['Total', (r) => fmt(r.total)]], activations.slice().reverse());
+        } else empty(el('activations'), 'Counting starts with the next app update.');
 
         if (length.length) {
           lineChart(el('length'), length, {
